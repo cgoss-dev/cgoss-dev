@@ -1,3 +1,4 @@
+// Continuous background stars. The header switch and reduced-motion preference control them.
 (() => {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");

@@ -2,7 +2,10 @@
 /* SECTION: SETUP */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
+/* Shared defaults. Names starting with -- are reusable settings used with var(...).
+   rem follows the root text size; em follows the relevant element/parent text size. */
 :root {
+  /* Page padding and gaps between cards; card.css has a separate card override. */
   --universalSpacing: 2rem;
   --page-title-size: 5em;
 
@@ -158,7 +161,7 @@ header {
   display: flex;
   flex-wrap: nowrap;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
   align-items: stretch;
 }
 
@@ -171,8 +174,11 @@ header h1 {
 }
 
 .title-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-width: 0;
-  padding-inline: calc(3em + 0.5rem);
 }
 
 .title-short {
@@ -180,15 +186,9 @@ header h1 {
 }
 
 .title-navigation > a {
-  position: absolute;
-  /* Midpoint between the page top and cards, relative to the header. */
-  top: calc((100% + var(--header-bottom-gap) - var(--universalSpacing)) / 2);
-  transform: translateY(-50%);
+  flex-shrink: 0;
   font-size: 3em;
 }
-
-#PreviousPage { left: 0; }
-#NextPage { right: 0; }
 
 .header-tooltip {
   position: fixed;
@@ -318,6 +318,7 @@ header > .controls {
   align-self: center;
 }
 
+/* Use shorter titles before the card layout needs to stack. */
 @media (max-width: 64rem) {
   .title-full {
     display: none;
@@ -328,18 +329,13 @@ header > .controls {
   }
 }
 
+/* Small-screen layout adjustments; card.css uses the same stacking breakpoint. */
 @media (max-width: 49.99rem) {
   #Header {
     --header-bottom-gap: 1rem;
   }
 
-  header h1 {
-    margin: 0;
-    text-align: center;
-  }
-
   header > .controls {
-    align-self: center;
     max-width: calc(100vw - 1rem);
     gap: clamp(0px, 1vw, 0.25rem);
     overflow-x: auto;
@@ -347,13 +343,10 @@ header > .controls {
 
 }
 
+/* Narrow phones: smaller title and arrow sizes leave room for navigation. */
 @media (max-width: 30rem) {
   header h1 {
     font-size: 2em;
-  }
-
-  .title-navigation {
-    padding-inline: calc(max(40px, 2em) + 0.25rem);
   }
 
   .title-navigation > a {

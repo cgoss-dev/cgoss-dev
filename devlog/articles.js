@@ -2,31 +2,27 @@
 /* SECTION: DEV LOG */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
-function getFirstSentences(text, amount) {
-  const segmenter = new Intl.Segmenter(undefined, {
-    granularity: "sentence"
-  });
-
-  return [...segmenter.segment(text)]
-    .slice(0, amount)
-    .map((sentence) => sentence.segment.trim());
-}
-
+// Render the saved feed data. The updater controls excerpt length and paragraph breaks.
 function createArticle(post) {
   const article = document.createElement("section");
+  article.className = "devlog-article";
+  const text = document.createElement("div");
+  text.className = "article-text";
 
   if (post.imageUrl) {
     const image = document.createElement("img");
     image.src = post.imageUrl;
     image.alt = "";
     image.loading = "lazy";
-    article.append(image);
+    const media = document.createElement("div");
+    media.className = "article-image";
+    media.append(image);
+    article.append(media);
   }
 
   const heading = document.createElement("p");
   heading.className = "content-heading";
   const link = document.createElement("a");
-
   link.href = post.url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -34,16 +30,15 @@ function createArticle(post) {
   icon.className = "fa-brands fa-medium";
   icon.setAttribute("aria-hidden", "true");
   link.append(icon, " ", post.title);
-
   heading.append(link);
-  article.append(heading);
+  text.append(heading);
 
-  if (post.content) {
-    const sentences = getFirstSentences(post.content, 3);
-
+  // Blank lines in the saved text become separate paragraphs, not raw HTML.
+  for (const content of (post.content || "").split(/\n\s*\n/).filter(Boolean)) {
     const paragraph = document.createElement("p");
-    paragraph.textContent = sentences.join(" ");
-    article.append(paragraph);
+    paragraph.className = "article-paragraph";
+    paragraph.textContent = content;
+    text.append(paragraph);
   }
 
   const publishedDate = post.published && formatDateTime(post.published);
@@ -52,46 +47,41 @@ function createArticle(post) {
     date.className = "article-date";
     date.dateTime = post.published;
     date.textContent = publishedDate;
-    article.append(date);
+    text.append(date);
   }
 
+  article.append(text);
   return article;
 }
 
 async function initializeDevlog() {
-  const devlog = document.querySelector("#Devlog");
+  const articles = document.querySelector("#Articles");
   const root = document.body.dataset.root;
 
   try {
-    const [componentResponse, postsResponse] = await Promise.all([
-      fetch(`${root}/contact/devlog.html`),
-      fetch(`${root}/contact/medium-posts.json`)
-    ]);
+    const postsResponse = await fetch(`${root}/devlog/medium-posts.json`);
 
-    if (!componentResponse.ok || !postsResponse.ok) {
-      throw new Error("The dev.log files could not be loaded.");
+    if (!postsResponse.ok) {
+      throw new Error("The dev.log posts could not be loaded.");
     }
 
-    devlog.innerHTML = await componentResponse.text();
-
-    const articles = document.querySelector("#Articles");
     const posts = await postsResponse.json();
 
-    // Copy the posts before sorting so the original data remains unchanged.
-    const newestPosts = [...posts]
-      .sort((first, second) =>
-        second.published.localeCompare(first.published)
-      )
-      .slice(0, 1);
+    // Dates use YYYY-MM-DD, so comparing the strings finds the newest article.
+    const newestPost = posts.reduce((newest, post) =>
+      !newest || post.published > newest.published ? post : newest,
+      null
+    );
 
     articles.textContent = "";
-
-    newestPosts.forEach((post) => {
-      articles.append(createArticle(post));
-    });
+    if (newestPost) {
+      articles.append(createArticle(newestPost));
+    } else {
+      articles.textContent = "No articles available.";
+    }
 
   } catch (error) {
-    devlog.textContent = "The dev.log is temporarily unavailable.";
+    articles.textContent = "The dev.log is temporarily unavailable.";
   }
 }
 

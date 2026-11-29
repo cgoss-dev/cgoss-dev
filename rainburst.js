@@ -2,6 +2,7 @@
 /* SECTION: CANVAS */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
+// This canvas is a transparent drawing layer for click bursts, separate from background stars.
 const canvas = document.createElement("canvas");
 const context = canvas.getContext("2d");
 

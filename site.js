@@ -8,7 +8,9 @@ async function loadComponent(selector, file) {
   document.querySelector(selector).innerHTML = html;
 }
 
+// Every page loads this file for shared navigation and display controls.
 async function initializeSite() {
+  // data-root is "." on Home and ".." in pages/, so shared file paths work in both.
   const root = document.body.dataset.root;
 
   restorePreferences();
@@ -24,6 +26,7 @@ async function initializeSite() {
   });
 
 
+  // Keep each title in its own HTML page, then place it between the shared arrows.
   document.querySelector(".title-navigation").insertBefore(
     document.querySelector("main h1"), document.querySelector("#NextPage")
   );
@@ -49,6 +52,7 @@ initializeSite();
 /* SECTION: PREFERENCES */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
+// localStorage remembers choices in this browser, including after a reload.
 function restorePreferences() {
   const savedTheme = localStorage.getItem("Theme");
   const savedGrayscale = localStorage.getItem("Grayscale");
@@ -104,8 +108,8 @@ function initializePageNavigation() {
   const root = document.body.dataset.root;
   const pages = [
     { path: "index.html", title: "Home" },
-    { path: "pages/learning.html", title: "Certifications" },
-    { path: "pages/projects.html", title: "Builds" }
+    { path: "pages/certifications.html", title: "Certifications" },
+    { path: "pages/builds.html", title: "Builds" }
   ];
   const currentPath = normalizePath(window.location.pathname);
   const currentIndex = pages.findIndex((page) =>
@@ -238,6 +242,7 @@ function initializeTheme() {
 
 function initializePreviews() {
   const preview = document.querySelector("#Preview");
+  if (!preview) return;
   const previewLinks = document.querySelectorAll("[data-preview]");
 
   function showPreview(link) {

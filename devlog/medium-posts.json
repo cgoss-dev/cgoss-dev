@@ -1,0 +1,16 @@
+[
+  {
+    "title": "AI Removes Social Friction",
+    "url": "https://medium.com/@chrisiscode/ai-removes-social-friction-eb70424aea75",
+    "content": "AI is very good at explaining things twelve different ways.\n\nOne of AI’s greatest strengths as a tutor is not intelligence. It is patience.\n\nHuman tutors get tired. Friends get busy. Forum users get annoyed. Coworkers eventually become aware that you have asked what map() does for the seventh consecutive day. AI does not.\n\nYou can ask “stupid questions” repeatedly, and still receive an answer without social consequences attached.\n\nThat creates a surprisingly effective learning environment for adults who are rebuilding confidence while learning technical skills.",
+    "imageUrl": "https://cdn-images-1.medium.com/max/1024/0*-a1ZrtcgFkeauf4q",
+    "published": "2026-07-23"
+  },
+  {
+    "title": "Vibe-Coding is Just StackOverflow with Better PR",
+    "url": "https://medium.com/@chrisiscode/vibe-coding-is-just-stackoverflow-with-better-pr-12e0b7e1417d",
+    "content": "Programming has always involved outsourcing your brain.\n\nPeople talk about AI-assisted coding like some sacred act wherein developers descended from the mountains chanting perfect assembly from memory.\n\nProgramming has always involved tools. Developers Google syntax constantly. We copy patterns from documentation. We reuse frameworks specifically designed to hide complexity from us.\n\nNobody calls you an impostor because you used React instead of raw DOM APIs, or Tailwind instead of raw CSS.\n\nNobody sits down and manually writes encryption algorithms from scratch to prove moral purity before making a calculator app.\n\nNobody says you’re less of a developer because you used YouTube instead of achieving enlightenment.\n\nEntire careers exist because humans decided they were tired of rebuilding the same infrastructure over and over again.",
+    "imageUrl": "https://cdn-images-1.medium.com/max/1024/0*y-MiW2hq1DT_P5Mj",
+    "published": "2026-05-26"
+  }
+]

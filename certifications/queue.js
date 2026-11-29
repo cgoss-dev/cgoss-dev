@@ -2,6 +2,8 @@
 /* SECTION: CERTIFICATE QUEUE */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
+// Edit queue.json to change courses and progress; this file draws the cards.
+// completedLessons counts finished sections, not the section currently being studied.
 function createCertificateProgress(certificate) {
   const { chapters } = certificate;
   const block = document.createElement("section");
@@ -15,6 +17,7 @@ function createCertificateProgress(certificate) {
     const count = document.createElement("small");
 
     segment.className = "progress-chapter";
+    // On desktop, chapters with more lessons get wider bars; mobile CSS uses a grid.
     segment.style.flexGrow = chapter.totalLessons;
     progress.value = chapter.completedLessons;
     progress.max = chapter.totalLessons;
@@ -55,26 +58,26 @@ function createCertificateCard(certificate) {
 }
 
 async function initializeCertificateQueue() {
-  const activity = document.querySelector("#CertificateQueue");
+  const queue = document.querySelector("#CertificateQueue");
   const root = document.body.dataset.root;
 
   try {
-    const activityResponse = await fetch(`${root}/learning/activity.json`);
+    const response = await fetch(`${root}/certifications/queue.json`);
 
-    if (!activityResponse.ok) {
-      throw new Error("Certificate activity could not be loaded.");
+    if (!response.ok) {
+      throw new Error("Certificate queue could not be loaded.");
     }
 
-    const data = await activityResponse.json();
+    const data = await response.json();
 
-    activity.textContent = "";
+    queue.textContent = "";
 
     data.certificates.forEach((certificate) => {
-      activity.append(createCertificateCard(certificate));
+      queue.append(createCertificateCard(certificate));
     });
 
   } catch (error) {
-    activity.textContent = "Certificate activity is temporarily unavailable.";
+    queue.textContent = "Certificate queue is temporarily unavailable.";
   }
 }
 

@@ -6,9 +6,11 @@ import { writeFile } from "node:fs/promises";
 
 const feedUrl = "https://medium.com/feed/@chrisiscode";
 const mediumProfileUrl = "https://medium.com/@chrisiscode";
-const outputPath = "contact/medium-posts.json";
+const outputPath = "devlog/medium-posts.json";
+// Save up to eight posts; the website displays only the newest one.
 const maxPosts = 8;
-const excerptLength = 180;
+// Total sentences per excerpt, shared across all its paragraphs (not per paragraph).
+const excerptSentences = 10;
 
 /* !SECTION */
 
@@ -66,12 +68,23 @@ function cleanText(value) {
   return normalizeWhitespace(stripHtml(decodeEntities(value)));
 }
 
-function truncate(value, length) {
-  if (value.length <= length) {
-    return value;
+// Mark paragraph boundaries before removing HTML, then spend one shared sentence budget.
+function getExcerpt(html) {
+  const paragraphs = stripHtml(
+    decodeEntities(html).replace(/<\/(?:p|h[1-6]|li|blockquote)>/gi, "\n\n")
+  ).split(/\n\s*\n/).map(normalizeWhitespace).filter(Boolean);
+  const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const excerpt = [];
+  let remaining = excerptSentences;
+
+  for (const paragraph of paragraphs) {
+    const sentences = [...segmenter.segment(paragraph)].slice(0, remaining);
+    excerpt.push(sentences.map((sentence) => sentence.segment.trim()).join(" "));
+    remaining -= sentences.length;
+    if (remaining === 0) break;
   }
 
-  return `${value.slice(0, length).trimEnd()}...`;
+  return excerpt.join("\n\n");
 }
 
 function toIsoDate(value) {
@@ -142,9 +155,8 @@ async function updateMediumPosts() {
       const url = cleanUrl(getTagValue(item, "link"));
       const published = toIsoDate(getTagValue(item, "pubDate"));
       const rawContent = decodeEntities(getRawTagValue(item, "content:encoded"));
-      const content = truncate(
-        cleanText(rawContent) || getTagValue(item, "description"),
-        excerptLength
+      const content = getExcerpt(
+        rawContent || getRawTagValue(item, "description")
       );
       const imageUrl = getFirstImageUrl(rawContent);
 

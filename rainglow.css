@@ -2,6 +2,7 @@
 /* SECTION: ANIMATIONS */
 /* ========== ========== ========== ========== ========== ========== ========== ========== ========== */
 
+/* Hover/focus rainbow effects. Colors come from style.css; reduced-motion rules are below. */
 @keyframes moveRainbow {
   from {
     background-position: 0% center;
